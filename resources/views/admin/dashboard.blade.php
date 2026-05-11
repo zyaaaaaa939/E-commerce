@@ -1,280 +1,382 @@
 <x-app-layout>
-    <x-slot name="header">Dashboard</x-slot>
-
-    <div class="max-w-7xl mx-auto space-y-6">
-
-        {{-- ── Greeting ── --}}
+    <x-slot name="header">
         <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-2xl ml-4 font-extrabold text-white tracking-tight">
+                    Dashboard <span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Vendora</span>
+                </h1>
+                <p class="ml-4 text-sm text-slate-400 mt-1">
+                    Pantau performa toko dan aktivitas penjualan secara realtime.
+                </p>
+            </div>
+
             @if($pesananPending > 0)
                 <a href="{{ route('admin.orders.index') }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold
-                          bg-orange-500/15 text-orange-400 border border-orange-500/25
-                          hover:bg-orange-500/25 transition-all duration-150">
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl
+                          bg-orange-500/10 border border-orange-400/20
+                          text-orange-300 text-sm font-semibold
+                          hover:bg-orange-500/20 transition-all duration-200">
                     <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
-                    {{ $pesananPending }} pesanan menunggu
+                    {{ $pesananPending }} Pesanan Pending
                 </a>
             @endif
         </div>
+    </x-slot>
 
-        {{-- ── Stat Cards ── --}}
-        @php
-            $stats = [
-                [
-                    'label'  => 'Total Pendapatan',
-                    'value'  => 'Rp ' . number_format($totalPendapatan, 0, ',', '.'),
-                    'sub'    => 'Dari pesanan selesai',
-                    'color'  => 'blue',
-                    'icon'   => 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
-                ],
-                [
-                    'label'  => 'Total Pesanan',
-                    'value'  => number_format($totalPesanan),
-                    'sub'    => $pesananPending . ' menunggu konfirmasi',
-                    'color'  => 'orange',
-                    'icon'   => 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2',
-                ],
-                [
-                    'label'  => 'Total Produk',
-                    'value'  => number_format($totalProduk),
-                    'sub'    => 'Produk terdaftar',
-                    'color'  => 'indigo',
-                    'icon'   => 'M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0',
-                ],
-                [
-                    'label'  => 'Total Pembeli',
-                    'value'  => number_format($totalPembeli),
-                    'sub'    => 'Akun pembeli aktif',
-                    'color'  => 'green',
-                    'icon'   => 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75',
-                ],
-            ];
-            $cardColors = [
-                'blue'   => ['ring'=>'ring-blue-500/20',   'bg'=>'bg-blue-500/10',   'icon'=>'text-blue-400',   'val'=>'text-gray-100', 'sub'=>'text-blue-400/60'],
-                'orange' => ['ring'=>'ring-orange-500/20', 'bg'=>'bg-orange-500/10', 'icon'=>'text-orange-400', 'val'=>'text-gray-100', 'sub'=>'text-orange-400/60'],
-                'indigo' => ['ring'=>'ring-indigo-500/20', 'bg'=>'bg-indigo-500/10', 'icon'=>'text-indigo-400', 'val'=>'text-gray-100', 'sub'=>'text-indigo-400/60'],
-                'green'  => ['ring'=>'ring-green-500/20',  'bg'=>'bg-green-500/10',  'icon'=>'text-green-400',  'val'=>'text-gray-100', 'sub'=>'text-green-400/60'],
-            ];
-        @endphp
+    <div class="min-h-screen bg-[#070B1D] relative overflow-hidden">
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            @foreach($stats as $s)
-            @php $c = $cardColors[$s['color']]; @endphp
-            <div class="relative flex flex-col gap-4 p-5 rounded-2xl
-                        bg-gray-800/60 border border-gray-700/60
-                        hover:border-gray-600/80 hover:-translate-y-0.5
-                        transition-all duration-200 overflow-hidden group">
-                {{-- bg glow --}}
-                <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full opacity-20
-                             {{ $c['bg'] }} blur-xl group-hover:opacity-30 transition-opacity"></div>
-
-                <div class="flex items-center justify-between relative">
-                    <div class="w-10 h-10 rounded-xl {{ $c['bg'] }} flex items-center justify-center">
-                        <svg class="w-5 h-5 {{ $c['icon'] }}" fill="none" stroke="currentColor"
-                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                            <path d="{{ $s['icon'] }}"/>
-                        </svg>
-                    </div>
-                </div>
-
-                <div class="relative">
-                    <p class="text-2xl font-bold text-gray-100 leading-tight">{{ $s['value'] }}</p>
-                    <p class="text-xs text-gray-500 mt-0.5">{{ $s['label'] }}</p>
-                    <p class="text-xs {{ $c['sub'] }} mt-1">{{ $s['sub'] }}</p>
-                </div>
-            </div>
-            @endforeach
+        {{-- BACKGROUND EFFECT --}}
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-600/20 blur-[140px] rounded-full"></div>
+            <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-600/20 blur-[140px] rounded-full"></div>
         </div>
 
-        {{-- ── Charts Row ── --}}
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="relative z-10 p-6 max-w-7xl mx-auto space-y-6">
 
-            {{-- Line chart: penjualan 7 hari --}}
-            <div class="lg:col-span-2 bg-gray-800/60 border border-gray-700/60 rounded-2xl p-5">
-                <div class="flex items-center justify-between mb-5">
+            {{-- HERO --}}
+            <div class="relative overflow-hidden rounded-[32px]
+                        border border-white/10
+                        bg-white/5 backdrop-blur-2xl
+                        p-8">
+
+                <div class="absolute top-0 right-0 w-72 h-72 bg-blue-500/10 blur-[120px] rounded-full"></div>
+                <div class="absolute bottom-0 left-0 w-72 h-72 bg-purple-500/10 blur-[120px] rounded-full"></div>
+
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+
                     <div>
-                        <p class="text-sm font-semibold text-gray-200">Tren Penjualan</p>
-                        <p class="text-xs text-gray-500 mt-0.5">7 hari terakhir</p>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <button onclick="toggleChart('order')" id="btn-order"
-                                class="text-xs px-3 py-1.5 rounded-lg font-medium transition-all duration-150
-                                       bg-blue-500/20 text-blue-400 border border-blue-500/30">
-                            Order
-                        </button>
-                        <button onclick="toggleChart('revenue')" id="btn-revenue"
-                                class="text-xs px-3 py-1.5 rounded-lg font-medium transition-all duration-150
-                                       bg-gray-700/60 text-gray-400 border border-gray-700">
-                            Pendapatan
-                        </button>
-                    </div>
-                </div>
-                <div style="height:220px;position:relative;">
-                    <canvas id="salesChart"></canvas>
-                </div>
-            </div>
-
-            {{-- Donut chart: status breakdown --}}
-            <div class="bg-gray-800/60 border border-gray-700/60 rounded-2xl p-5">
-                <div class="mb-5">
-                    <p class="text-sm font-semibold text-gray-200">Status Pesanan</p>
-                    <p class="text-xs text-gray-500 mt-0.5">Distribusi semua pesanan</p>
-                </div>
-                <div style="height:160px;position:relative;" class="mb-4">
-                    <canvas id="donutChart"></canvas>
-                </div>
-                {{-- Legend --}}
-                <div class="space-y-2">
-                    @php
-                        $donutColors = [
-                            'Pending'     => ['dot'=>'bg-yellow-400', 'text'=>'Pending'],
-                            'Proses'      => ['dot'=>'bg-blue-400',   'text'=>'Diproses'],
-                            'Packing'     => ['dot'=>'bg-indigo-400', 'text'=>'Packing'],
-                            'Pengantaran' => ['dot'=>'bg-orange-400', 'text'=>'Dikirim'],
-                            'Selesai'     => ['dot'=>'bg-green-400',  'text'=>'Selesai'],
-                        ];
-                    @endphp
-                    @foreach($donutColors as $key => $dc)
-                    @php $count = $statusBreakdown[$key] ?? 0; @endphp
-                    @if($count > 0)
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full {{ $dc['dot'] }}"></span>
-                            <span class="text-xs text-gray-400">{{ $dc['text'] }}</span>
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full
+                                    bg-white/5 border border-white/10
+                                    text-xs uppercase tracking-[0.2em]
+                                    text-slate-300 font-bold mb-5">
+                            <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                            Dashboard Analytics
                         </div>
-                        <span class="text-xs font-semibold text-gray-300">{{ $count }}</span>
-                    </div>
-                    @endif
-                    @endforeach
-                </div>
-            </div>
-        </div>
 
-        {{-- ── Bottom Row ── --}}
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <h2 class="text-4xl lg:text-5xl font-black text-white leading-tight tracking-tight">
+                            Kelola Toko<br>
+                            Lebih <span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Modern</span>
+                        </h2>
 
-            {{-- Produk Terlaris --}}
-            <div class="bg-gray-800/60 border border-gray-700/60 rounded-2xl overflow-hidden">
-                <div class="px-5 py-4 border-b border-gray-700/60 flex items-center justify-between">
-                    <p class="text-sm font-semibold text-gray-200">Produk Terlaris</p>
-                    <a href="{{ route('admin.products.index') }}"
-                       class="text-xs text-blue-400 hover:text-blue-300 transition-colors">Lihat semua →</a>
-                </div>
-                <div class="divide-y divide-gray-700/40">
-                    @forelse($produkTerlaris as $i => $item)
-                    <div class="flex items-center gap-3 px-5 py-3.5 hover:bg-white/[0.02] transition-colors">
-                        {{-- Rank --}}
-                        <span class="text-xs font-bold w-5 text-center
-                                      {{ $i === 0 ? 'text-yellow-400' : ($i === 1 ? 'text-gray-400' : ($i === 2 ? 'text-orange-600' : 'text-gray-600')) }}">
-                            {{ $i + 1 }}
-                        </span>
-                        {{-- Gambar --}}
-                        @if($item->product->gambar ?? null)
-                            <img src="{{ asset('storage/'.$item->product->gambar) }}"
-                                 class="w-9 h-9 rounded-lg object-cover border border-gray-700 flex-shrink-0">
-                        @else
-                            <div class="w-9 h-9 rounded-lg bg-gray-700 flex items-center justify-center flex-shrink-0">
-                                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor"
-                                     stroke-width="1.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                          d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
-                                </svg>
-                            </div>
-                        @endif
-                        {{-- Info --}}
-                        <div class="flex-1 min-w-0">
-                            <p class="text-sm font-medium text-gray-200 truncate">
-                                {{ $item->product->nama_barang ?? 'Produk dihapus' }}
-                            </p>
-                            <p class="text-xs text-gray-500">{{ $item->total_terjual }} terjual</p>
-                        </div>
-                        {{-- Revenue --}}
-                        <p class="text-sm font-semibold text-blue-400 flex-shrink-0">
-                            Rp {{ number_format($item->total_revenue, 0, ',', '.') }}
+                        <p class="mt-5 text-slate-400 max-w-2xl leading-relaxed">
+                            Pantau penjualan, produk terlaris, dan aktivitas pelanggan dalam satu dashboard premium Vendora.
                         </p>
                     </div>
-                    @empty
-                    <div class="px-5 py-10 text-center text-sm text-gray-600">
-                        Belum ada data penjualan
+
+                    <div class="grid grid-cols-3 gap-4">
+
+                        <div class="bg-white/5 border border-white/10 rounded-2xl px-5 py-4 backdrop-blur-xl">
+                            <p class="text-xs uppercase tracking-wider text-slate-500 font-bold">
+                                Produk
+                            </p>
+                            <h3 class="text-2xl font-black text-white mt-2">
+                                {{ number_format($totalProduk) }}
+                            </h3>
+                        </div>
+
+                        <div class="bg-white/5 border border-white/10 rounded-2xl px-5 py-4 backdrop-blur-xl">
+                            <p class="text-xs uppercase tracking-wider text-slate-500 font-bold">
+                                Order
+                            </p>
+                            <h3 class="text-2xl font-black text-white mt-2">
+                                {{ number_format($totalPesanan) }}
+                            </h3>
+                        </div>
+
+                        <div class="bg-white/5 border border-white/10 rounded-2xl px-5 py-4 backdrop-blur-xl">
+                            <p class="text-xs uppercase tracking-wider text-slate-500 font-bold">
+                                Pembeli
+                            </p>
+                            <h3 class="text-2xl font-black text-white mt-2">
+                                {{ number_format($totalPembeli) }}
+                            </h3>
+                        </div>
+
                     </div>
-                    @endforelse
                 </div>
             </div>
 
-            {{-- Pesanan Terbaru --}}
-            <div class="bg-gray-800/60 border border-gray-700/60 rounded-2xl overflow-hidden">
-                <div class="px-5 py-4 border-b border-gray-700/60 flex items-center justify-between">
-                    <p class="text-sm font-semibold text-gray-200">Pesanan Terbaru</p>
-                    <a href="{{ route('admin.orders.index') }}"
-                       class="text-xs text-blue-400 hover:text-blue-300 transition-colors">Lihat semua →</a>
-                </div>
-                <div class="divide-y divide-gray-700/40">
-                    @forelse($pesananTerbaru as $order)
-                    @php
-                        $currentStatus = optional($order->orderUpdates->last())->status ?? $order->status_pembayaran;
-                        $sc = [
-                            'Pending'     => ['bg'=>'bg-yellow-500/15', 'text'=>'text-yellow-400'],
-                            'Proses'      => ['bg'=>'bg-blue-500/15',   'text'=>'text-blue-400'],
-                            'Packing'     => ['bg'=>'bg-indigo-500/15', 'text'=>'text-indigo-400'],
-                            'Pengantaran' => ['bg'=>'bg-orange-500/15', 'text'=>'text-orange-400'],
-                            'Selesai'     => ['bg'=>'bg-green-500/15',  'text'=>'text-green-400'],
-                        ][$currentStatus] ?? ['bg'=>'bg-gray-500/15', 'text'=>'text-gray-400'];
-                    @endphp
-                    <a href="{{ route('admin.orders.show', $order->id) }}"
-                       class="flex items-center gap-3 px-5 py-3.5 hover:bg-white/[0.02] transition-colors group">
-                        {{-- Avatar --}}
-                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-blue-600
-                                    flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
-                            {{ strtoupper(substr($order->user->name ?? '?', 0, 2)) }}
-                        </div>
-                        {{-- Info --}}
-                        <div class="flex-1 min-w-0">
-                            <p class="text-sm font-medium text-gray-200 truncate">
-                                {{ $order->user->name ?? '-' }}
-                            </p>
-                            <p class="text-xs text-gray-500 truncate">
-                                {{ $order->product->nama_barang ?? '-' }} · {{ $order->jumlah }}x
-                            </p>
-                        </div>
-                        {{-- Right --}}
-                        <div class="flex flex-col items-end gap-1.5 flex-shrink-0">
-                            <span class="text-xs font-semibold text-gray-200">
-                                Rp {{ number_format($order->total_harga, 0, ',', '.') }}
-                            </span>
-                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full
-                                          {{ $sc['bg'] }} {{ $sc['text'] }}">
-                                {{ $currentStatus === 'Pengantaran' ? 'Dikirim' : $currentStatus }}
-                            </span>
-                        </div>
-                    </a>
-                    @empty
-                    <div class="px-5 py-10 text-center text-sm text-gray-600">
-                        Belum ada pesanan masuk
+            {{-- STATS --}}
+            @php
+                $stats = [
+                    [
+                        'label' => 'Pendapatan',
+                        'value' => 'Rp ' . number_format($totalPendapatan,0,',','.'),
+                        'sub'   => 'Pendapatan toko',
+                        'color' => 'from-blue-500 to-cyan-400'
+                    ],
+                    [
+                        'label' => 'Pesanan',
+                        'value' => number_format($totalPesanan),
+                        'sub'   => 'Total order masuk',
+                        'color' => 'from-orange-500 to-yellow-400'
+                    ],
+                    [
+                        'label' => 'Produk',
+                        'value' => number_format($totalProduk),
+                        'sub'   => 'Produk aktif',
+                        'color' => 'from-indigo-500 to-purple-500'
+                    ],
+                    [
+                        'label' => 'Pembeli',
+                        'value' => number_format($totalPembeli),
+                        'sub'   => 'User aktif',
+                        'color' => 'from-green-500 to-emerald-400'
+                    ],
+                ];
+            @endphp
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+                @foreach($stats as $s)
+                <div class="group relative overflow-hidden rounded-[28px]
+                            border border-white/10
+                            bg-white/5 backdrop-blur-2xl
+                            p-6 hover:-translate-y-1
+                            transition-all duration-300">
+
+                    <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-br {{ $s['color'] }} opacity-10"></div>
                     </div>
-                    @endforelse
+
+                    <div class="relative z-10">
+
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br {{ $s['color'] }}
+                                    flex items-center justify-center shadow-lg">
+                            <div class="w-5 h-5 rounded-full bg-white/90"></div>
+                        </div>
+
+                        <h3 class="mt-6 text-3xl font-black text-white">
+                            {{ $s['value'] }}
+                        </h3>
+
+                        <p class="mt-2 text-sm text-slate-300 font-semibold">
+                            {{ $s['label'] }}
+                        </p>
+
+                        <p class="text-xs text-slate-500 mt-1">
+                            {{ $s['sub'] }}
+                        </p>
+
+                    </div>
                 </div>
+                @endforeach
+
+            </div>
+
+            {{-- CHARTS --}}
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                {{-- SALES CHART --}}
+                <div class="lg:col-span-2 rounded-[30px]
+                            border border-white/10
+                            bg-white/5 backdrop-blur-2xl
+                            p-6">
+
+                    <div class="flex items-center justify-between mb-6">
+
+                        <div>
+                            <h3 class="text-lg font-bold text-white">
+                                Tren Penjualan
+                            </h3>
+                            <p class="text-sm text-slate-500">
+                                Statistik 7 hari terakhir
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+
+                            <button onclick="toggleChart('order')" id="btn-order"
+                                    class="px-4 py-2 rounded-xl
+                                           bg-blue-500/20 border border-blue-400/20
+                                           text-blue-300 text-sm font-semibold">
+                                Order
+                            </button>
+
+                            <button onclick="toggleChart('revenue')" id="btn-revenue"
+                                    class="px-4 py-2 rounded-xl
+                                           bg-white/5 border border-white/10
+                                           text-slate-400 text-sm font-semibold">
+                                Revenue
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div style="height:320px">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+
+                </div>
+
+                {{-- DONUT --}}
+                <div class="rounded-[30px]
+                            border border-white/10
+                            bg-white/5 backdrop-blur-2xl
+                            p-6">
+
+                    <div class="mb-6">
+                        <h3 class="text-lg font-bold text-white">
+                            Status Pesanan
+                        </h3>
+                        <p class="text-sm text-slate-500">
+                            Distribusi pesanan
+                        </p>
+                    </div>
+
+                    <div style="height:240px">
+                        <canvas id="donutChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+            {{-- TABLES --}}
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                {{-- PRODUK TERLARIS --}}
+                <div class="rounded-[30px]
+                            border border-white/10
+                            bg-white/5 backdrop-blur-2xl overflow-hidden">
+
+                    <div class="px-6 py-5 border-b border-white/5 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">
+                                Produk Terlaris
+                            </h3>
+                            <p class="text-sm text-slate-500">
+                                Penjualan tertinggi
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="divide-y divide-white/5">
+
+                        @forelse($produkTerlaris as $item)
+
+                        <div class="flex items-center gap-4 px-6 py-4 hover:bg-white/[0.03] transition-all">
+
+                            @if($item->product->gambar ?? null)
+                                <img src="{{ asset('storage/'.$item->product->gambar) }}"
+                                     class="w-14 h-14 rounded-2xl object-cover border border-white/10">
+                            @else
+                                <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10"></div>
+                            @endif
+
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-sm font-semibold text-white truncate">
+                                    {{ $item->product->nama_barang ?? 'Produk Dihapus' }}
+                                </h4>
+
+                                <p class="text-xs text-slate-500 mt-1">
+                                    {{ $item->total_terjual }} terjual
+                                </p>
+                            </div>
+
+                            <div class="text-right">
+                                <p class="text-sm font-bold text-blue-300">
+                                    Rp {{ number_format($item->total_revenue,0,',','.') }}
+                                </p>
+                            </div>
+
+                        </div>
+
+                        @empty
+
+                        <div class="px-6 py-10 text-center text-slate-500">
+                            Belum ada data penjualan
+                        </div>
+
+                        @endforelse
+
+                    </div>
+
+                </div>
+
+                {{-- PESANAN --}}
+                <div class="rounded-[30px]
+                            border border-white/10
+                            bg-white/5 backdrop-blur-2xl overflow-hidden">
+
+                    <div class="px-6 py-5 border-b border-white/5">
+                        <h3 class="text-lg font-bold text-white">
+                            Pesanan Terbaru
+                        </h3>
+                        <p class="text-sm text-slate-500">
+                            Aktivitas order terbaru
+                        </p>
+                    </div>
+
+                    <div class="divide-y divide-white/5">
+
+                        @forelse($pesananTerbaru as $order)
+
+                        <a href="{{ route('admin.orders.show', $order->id) }}"
+                           class="flex items-center gap-4 px-6 py-4 hover:bg-white/[0.03] transition-all">
+
+                            <div class="w-12 h-12 rounded-full
+                                        bg-gradient-to-br from-blue-500 to-purple-600
+                                        flex items-center justify-center
+                                        text-white font-bold text-sm">
+                                {{ strtoupper(substr($order->user->name ?? '?',0,2)) }}
+                            </div>
+
+                            <div class="flex-1 min-w-0">
+
+                                <h4 class="text-sm font-semibold text-white truncate">
+                                    {{ $order->user->name ?? '-' }}
+                                </h4>
+
+                                <p class="text-xs text-slate-500 truncate mt-1">
+                                    {{ $order->product->nama_barang ?? '-' }}
+                                </p>
+
+                            </div>
+
+                            <div class="text-right">
+                                <p class="text-sm font-bold text-white">
+                                    Rp {{ number_format($order->total_harga,0,',','.') }}
+                                </p>
+                            </div>
+
+                        </a>
+
+                        @empty
+
+                        <div class="px-6 py-10 text-center text-slate-500">
+                            Belum ada pesanan
+                        </div>
+
+                        @endforelse
+
+                    </div>
+
+                </div>
+
             </div>
 
         </div>
     </div>
 
-    {{-- Chart.js --}}
+    {{-- CHART JS --}}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
     <script>
-        // Data dari Laravel
-        const labels       = @json($labels);
-        const dataOrder    = @json($dataOrder);
+        const labels = @json($labels);
+        const dataOrder = @json($dataOrder);
         const dataPendapatan = @json($dataPendapatan);
         const statusBreakdown = @json($statusBreakdown);
 
-        // ── Line Chart ──
         const ctxLine = document.getElementById('salesChart').getContext('2d');
 
-        const gradientBlue = ctxLine.createLinearGradient(0, 0, 0, 220);
-        gradientBlue.addColorStop(0, 'rgba(59,130,246,0.25)');
+        const gradientBlue = ctxLine.createLinearGradient(0, 0, 0, 320);
+        gradientBlue.addColorStop(0, 'rgba(59,130,246,0.35)');
         gradientBlue.addColorStop(1, 'rgba(59,130,246,0)');
 
-        const gradientGreen = ctxLine.createLinearGradient(0, 0, 0, 220);
-        gradientGreen.addColorStop(0, 'rgba(34,197,94,0.25)');
+        const gradientGreen = ctxLine.createLinearGradient(0, 0, 0, 320);
+        gradientGreen.addColorStop(0, 'rgba(34,197,94,0.35)');
         gradientGreen.addColorStop(1, 'rgba(34,197,94,0)');
 
         const salesChart = new Chart(ctxLine, {
@@ -283,128 +385,81 @@
                 labels,
                 datasets: [
                     {
-                        id: 'order',
-                        label: 'Jumlah Order',
+                        label: 'Order',
                         data: dataOrder,
-                        borderColor: '#3b82f6',
+                        borderColor: '#60a5fa',
                         backgroundColor: gradientBlue,
-                        borderWidth: 2.5,
-                        tension: 0.4,
                         fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
                         pointRadius: 4,
-                        pointBackgroundColor: '#3b82f6',
-                        pointBorderColor: '#1a2540',
-                        pointBorderWidth: 2,
-                        pointHoverRadius: 6,
                     },
                     {
-                        id: 'revenue',
-                        label: 'Pendapatan',
+                        label: 'Revenue',
                         data: dataPendapatan,
-                        borderColor: '#22c55e',
+                        borderColor: '#4ade80',
                         backgroundColor: gradientGreen,
-                        borderWidth: 2.5,
-                        tension: 0.4,
                         fill: true,
-                        pointRadius: 4,
-                        pointBackgroundColor: '#22c55e',
-                        pointBorderColor: '#1a2540',
-                        pointBorderWidth: 2,
-                        pointHoverRadius: 6,
+                        tension: 0.4,
+                        borderWidth: 3,
                         hidden: true,
+                        pointRadius: 4,
                     }
                 ]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                interaction: { mode: 'index', intersect: false },
                 plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        backgroundColor: '#1e293b',
-                        borderColor: 'rgba(255,255,255,0.08)',
-                        borderWidth: 1,
-                        titleColor: '#94a3b8',
-                        bodyColor: '#f1f5f9',
-                        padding: 10,
-                        callbacks: {
-                            label: ctx => {
-                                if (ctx.datasetIndex === 1) {
-                                    return ' Rp ' + ctx.raw.toLocaleString('id-ID');
-                                }
-                                return ' ' + ctx.raw + ' order';
-                            }
-                        }
-                    }
+                    legend: { display:false }
                 },
                 scales: {
                     x: {
-                        grid: { color: 'rgba(255,255,255,0.04)' },
-                        ticks: { color: '#64748b', font: { size: 11 } },
-                        border: { color: 'transparent' }
+                        ticks: { color:'#64748b' },
+                        grid: { color:'rgba(255,255,255,0.04)' }
                     },
                     y: {
-                        grid: { color: 'rgba(255,255,255,0.04)' },
-                        ticks: { color: '#64748b', font: { size: 11 }, maxTicksLimit: 5 },
-                        border: { color: 'transparent' },
-                        beginAtZero: true,
+                        ticks: { color:'#64748b' },
+                        grid: { color:'rgba(255,255,255,0.04)' }
                     }
                 }
             }
         });
 
-        // Toggle order vs pendapatan
-        let activeMode = 'order';
         function toggleChart(mode) {
-            if (activeMode === mode) return;
-            activeMode = mode;
-            salesChart.data.datasets[0].hidden = (mode !== 'order');
-            salesChart.data.datasets[1].hidden = (mode !== 'revenue');
+            salesChart.data.datasets[0].hidden = mode !== 'order';
+            salesChart.data.datasets[1].hidden = mode !== 'revenue';
             salesChart.update();
-
-            const btnOrder   = document.getElementById('btn-order');
-            const btnRevenue = document.getElementById('btn-revenue');
-            if (mode === 'order') {
-                btnOrder.className   = btnOrder.className.replace('bg-gray-700/60 text-gray-400 border-gray-700', 'bg-blue-500/20 text-blue-400 border-blue-500/30');
-                btnRevenue.className = btnRevenue.className.replace('bg-blue-500/20 text-blue-400 border-blue-500/30', 'bg-gray-700/60 text-gray-400 border-gray-700');
-            } else {
-                btnRevenue.className = btnRevenue.className.replace('bg-gray-700/60 text-gray-400 border-gray-700', 'bg-blue-500/20 text-blue-400 border-blue-500/30');
-                btnOrder.className   = btnOrder.className.replace('bg-blue-500/20 text-blue-400 border-blue-500/30', 'bg-gray-700/60 text-gray-400 border-gray-700');
-            }
         }
 
-        // ── Donut Chart ──
-        const statusLabels = ['Pending','Proses','Packing','Pengantaran','Selesai'];
-        const statusColors  = ['#facc15','#60a5fa','#818cf8','#fb923c','#4ade80'];
-        const statusData    = statusLabels.map(s => statusBreakdown[s] ?? 0);
-
-        new Chart(document.getElementById('donutChart').getContext('2d'), {
+        new Chart(document.getElementById('donutChart'), {
             type: 'doughnut',
             data: {
-                labels: statusLabels,
+                labels: ['Pending','Proses','Packing','Pengantaran','Selesai'],
                 datasets: [{
-                    data: statusData,
-                    backgroundColor: statusColors.map(c => c + '33'),
-                    borderColor: statusColors,
-                    borderWidth: 2,
-                    hoverOffset: 6,
+                    data: [
+                        statusBreakdown.Pending ?? 0,
+                        statusBreakdown.Proses ?? 0,
+                        statusBreakdown.Packing ?? 0,
+                        statusBreakdown.Pengantaran ?? 0,
+                        statusBreakdown.Selesai ?? 0
+                    ],
+                    backgroundColor: [
+                        '#facc15',
+                        '#60a5fa',
+                        '#818cf8',
+                        '#fb923c',
+                        '#4ade80'
+                    ],
+                    borderWidth: 0
                 }]
             },
             options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                cutout: '72%',
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        backgroundColor: '#1e293b',
-                        borderColor: 'rgba(255,255,255,0.08)',
-                        borderWidth: 1,
-                        titleColor: '#94a3b8',
-                        bodyColor: '#f1f5f9',
-                        padding: 10,
-                    }
+                responsive:true,
+                maintainAspectRatio:false,
+                cutout:'75%',
+                plugins:{
+                    legend:{ display:false }
                 }
             }
         });
